@@ -70,4 +70,5 @@ const eslintConfig = async (eslintParams) => {
   }
   return res;
 };
+
 export default eslintConfig;

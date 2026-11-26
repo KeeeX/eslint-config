@@ -205,6 +205,8 @@ is automatically enabled.
 Set to `true` (the default value) to enable all TypeScript rules.
 This includes tsdoc rules.
 
+If the tslib configuration uses the `tolerant` setting, relaxed rules are used.
+
 ## Dependencies
 
 This configuration depends on various packages to be available depending on the user settings for
