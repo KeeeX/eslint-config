@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.9.1 2026-11-26T18:20:51.568Z
+
+### Fixed
+
+- [#64] Invalid rule names
+
 ## v2.9.0 2026-11-26T18:00:07.537Z
 
 ### Added
