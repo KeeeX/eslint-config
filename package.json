@@ -189,5 +189,5 @@
     "test": "echo No test for this project"
   },
   "type": "module",
-  "version": "2.9.1"
+  "version": "2.9.1-dev"
 }
