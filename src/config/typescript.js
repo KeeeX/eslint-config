@@ -94,20 +94,20 @@ export const apply = (configResult, eslintConfig) => {
   if (tslib.tolerant) {
     const relax = sections.getNamedSection(configResult, "keeex/typescript-migration");
     sections.configureRules(relax, "@typescript-eslint", {
-      '@typescript-eslint/ban-ts-comment': ['error', {
+      'ban-ts-comment': ['error', {
         'ts-expect-error': 'allow-with-description',
         'ts-nocheck': 'allow-with-description',
       }],
-      '@typescript-eslint/no-explicit-any': 'warn',
-      '@typescript-eslint/no-require-imports': 'off',
-      '@typescript-eslint/no-this-alias': 'warn',
-      '@typescript-eslint/no-unnecessary-condition': 'off',
-      '@typescript-eslint/no-unsafe-argument': 'off',
-      '@typescript-eslint/no-unsafe-assignment': 'off',
-      '@typescript-eslint/no-unsafe-call': 'off',
-      '@typescript-eslint/no-unsafe-member-access': 'off',
-      '@typescript-eslint/no-unsafe-return': 'off',
-      '@typescript-eslint/prefer-nullish-coalescing': 'off',
+      'no-explicit-any': 'warn',
+      'no-require-imports': 'off',
+      'no-this-alias': 'warn',
+      'no-unnecessary-condition': 'off',
+      'no-unsafe-argument': 'off',
+      'no-unsafe-assignment': 'off',
+      'no-unsafe-call': 'off',
+      'no-unsafe-member-access': 'off',
+      'no-unsafe-return': 'off',
+      'prefer-nullish-coalescing': 'off',
     });
   }
 };
