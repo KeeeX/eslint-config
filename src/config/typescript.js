@@ -1,7 +1,17 @@
+import * as nodeFs from "node:fs";
+
 import tsdocPlugin from "eslint-plugin-tsdoc";
 import tseslint from "typescript-eslint";
 
 import * as sections from "../sections.js";
+
+const getTslibConfig = () => {
+  const pkgData = nodeFs.readFileSync("package.json", "utf8");
+  const pkg = JSON.parse(pkgData);
+  const tslib = pkg.tslib;
+  if (!tslib) return {tolerant: false};
+  return {tolerant: Boolean(tslib.tolerant)};
+};
 
 const filterForFiles = (rules, files) => rules.map((c) => ({...c, files}));
 
@@ -80,4 +90,24 @@ export const apply = (configResult, eslintConfig) => {
     plugins: {tsdoc: tsdocPlugin},
     rules: {"tsdoc/syntax": "warn"},
   });
+  const tslib = getTslibConfig();
+  if (tslib.tolerant) {
+    const relax = sections.getNamedSection(configResult, "keeex/typescript-migration");
+    sections.configureRules(relax, "@typescript-eslint", {
+      '@typescript-eslint/ban-ts-comment': ['error', {
+        'ts-expect-error': 'allow-with-description',
+        'ts-nocheck': 'allow-with-description',
+      }],
+      '@typescript-eslint/no-explicit-any': 'warn',
+      '@typescript-eslint/no-require-imports': 'off',
+      '@typescript-eslint/no-this-alias': 'warn',
+      '@typescript-eslint/no-unnecessary-condition': 'off',
+      '@typescript-eslint/no-unsafe-argument': 'off',
+      '@typescript-eslint/no-unsafe-assignment': 'off',
+      '@typescript-eslint/no-unsafe-call': 'off',
+      '@typescript-eslint/no-unsafe-member-access': 'off',
+      '@typescript-eslint/no-unsafe-return': 'off',
+      '@typescript-eslint/prefer-nullish-coalescing': 'off',
+    });
+  }
 };

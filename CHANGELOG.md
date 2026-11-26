@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.9.0 2026-11-26T18:00:07.537Z
+
+### Added
+
+- [#64] Added relaxed rule for tolerant TypeScript settings
+
 ## v2.8.2 2026-10-01 16:34:02 +0200
 
 ### Changed
